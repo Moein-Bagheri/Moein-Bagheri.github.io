@@ -2789,13 +2789,26 @@ function buildTimelines() {
     .to(intro, { opacity: 1, y: 0, ...blurOut, duration: 1.2, stagger: 0.25, ease: 'power3.out' }, 1.1);
 
   // The opening words drift away together (their container moves, so the intro keeps ownership of the lines). On a
-  // phone they leave with the same weight as every chapter's words (scrub 1.2), and the opening is shorter there
-  // (data-len-phone), so chapter 1 arrives as they go. Before, a swipe cleared the screen for a third of a second
-  // before chapter 1's words came, and that empty moment read as a stall.
-  gsap.to(sections[0].querySelector('.center'), {
-    opacity: 0, y: -40, ...blurIn(6), ease: 'none',
-    scrollTrigger: { trigger: sections[0], start: 'top top', end: '+=55%', scrub: mobile ? 1.2 : true },
-  });
+  // phone they leave the way every chapter's last words do: with the same weight (scrub 1.2), the same ease, over the
+  // same stretch (from 18 to 4 svh before the next chapter begins, in a timeline that runs on to where it begins, as
+  // a chapter's own does, so the lag lets them go just as fast). The opening is shorter there (data-len-phone), so
+  // that stretch starts with the first swipe, and the first swipe hands over to chapter 1 just as later swipes hand
+  // over between chapters. Before, the words left evenly over 55svh with chapter 1 starting 40svh in: a swipe took
+  // two thirds longer to bring chapter 1 in, and a gentle one stopped halfway with both pages faint. Earlier still,
+  // the words went at once and the screen stood empty for a third of a second.
+  const openWords = sections[0].querySelector('.center');
+  if (mobile) {
+    const svhPx = () => sections[0].offsetHeight / parseFloat(sections[0].style.getPropertyValue('--len'));
+    const ch1Top = () => sections[1].getBoundingClientRect().top + scrollY;
+    gsap.timeline({ scrollTrigger: { trigger: sections[0], start: () => Math.max(0, ch1Top() - 18 * svhPx()), end: ch1Top, scrub: 1.2 } })
+      .to(openWords, { opacity: 0, y: -40, ...blurIn(6), ease: 'power1.in', duration: 14 }, 0)
+      .set({}, {}, 18);
+  } else {
+    gsap.to(openWords, {
+      opacity: 0, y: -40, ...blurIn(6), ease: 'none',
+      scrollTrigger: { trigger: sections[0], start: 'top top', end: '+=55%', scrub: true },
+    });
+  }
 
   // Particle shapes: each handover reports its own progress; the blend is computed every frame.
   // Chapters 2, 3, 6 and 7 each hand over to the next shape. Chapter 4 does it twice: the gate forms as the
