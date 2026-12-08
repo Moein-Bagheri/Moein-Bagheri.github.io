@@ -212,7 +212,7 @@ h1 em, h2 em, .big em, .lesson em { font-style: italic; color: var(--ultramarine
 .roads-scroll { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--rule); background: rgba(10, 14, 26, .8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 /* The two roads draw themselves with the scroll (--draw runs from 0 to 1); each stop and its course arrive when the
    road reaches them (--at), then the stretch they share, then where it leads */
-.roads { --draw: 1; position: relative; height: 360px; min-width: 880px; }
+.roads { --draw: 1; position: relative; height: 360px; min-width: 1040px; }
 .roads-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .road { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: var(--len) var(--len); }
 .road-product, .road-ai { stroke-dashoffset: calc(var(--len) * (1 - min(1, var(--draw) / .8))); }

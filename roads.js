@@ -33,7 +33,7 @@
       { id: 'linalg', short: 'Linear Algebra', term: 5, grade: 18.87, title: 'Applied Linear Algebra', skills: 'Matrices, decompositions, least squares',
         projects: [['Linear algebra labs', repo('math-and-ml-labs', 'linear-algebra')]] },
       { id: 'signals', short: 'Signals & Systems', term: 8, grade: 20, title: 'Signals & Systems', skills: 'Signal analysis, Fourier methods, the groundwork for audio processing', projects: [] },
-      { id: 'ai', short: 'AI', term: 7, grade: 18, title: 'Artificial Intelligence', skills: 'Search, reinforcement learning, logical reasoning',
+      { id: 'ai', short: 'Fundamentals of AI', term: 7, grade: 18, title: 'Fundamentals of Artificial Intelligence', skills: 'Search, reinforcement learning, logical reasoning',
         projects: [['Classical AI projects', repo('classical-ai-projects')]] },
       { id: 'ml', short: 'Machine Learning', term: 6, grade: 16.75, title: 'Machine Learning', skills: 'Modeling, optimization, evaluation',
         projects: [['Machine learning labs', repo('math-and-ml-labs', 'machine-learning')], ['Neural style transfer', repo('neural-style-transfer')]] },
